@@ -1,0 +1,421 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Felicia Udosen · Notebook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Caveat:wght@500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+body{margin:0}
+a{color:#A8401F;transition:color 150ms ease}
+a:hover{color:#7A2E15}
+.paper{background-color:#F6F1E7;background-image:linear-gradient(#EAE2D3 1px,transparent 1px),linear-gradient(90deg,#EAE2D3 1px,transparent 1px);background-size:32px 32px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Hero entrance: one choreographed moment, seen once per visit */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lead{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes support{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.e-header{animation:fadeIn 400ms ease both}
+.e-lead{animation:lead 700ms var(--ease-out) 80ms both}
+.e-kicker{animation:support 500ms var(--ease-out) 200ms both}
+.e-body{animation:support 500ms var(--ease-out) 300ms both}
+.e-hint{animation:fadeIn 600ms ease 2.6s both}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.circle{stroke-dasharray:1400;animation:draw 900ms var(--ease-in-out) 650ms both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.write{animation:write 900ms var(--ease-out) 1.35s both}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1s steps(1) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,122,79,.5)}70%{box-shadow:0 0 0 8px rgba(47,122,79,0)}100%{box-shadow:0 0 0 0 rgba(47,122,79,0)}}
+.pulse{animation:pulse 2.8s ease-out 3s infinite}
+
+/* Content swaps: short, ease-out, blur masks the crossfade */
+@keyframes swapA{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes swapB{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.swap-a{animation:swapA 260ms var(--ease-out) both}
+.swap-b{animation:swapB 260ms var(--ease-out) both}
+
+/* Every pressable thing answers the press */
+.press{transition:transform 160ms var(--ease-out)}
+.press:active{transform:scale(0.97)}
+
+/* The flip is a morph on screen: interruptible transition, ease-in-out */
+.flip-inner{transition:transform 600ms var(--ease-in-out);transform-style:preserve-3d}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+.book{transition:transform 300ms var(--ease-in-out)}
+.ch{display:inline-block;transition:transform 380ms cubic-bezier(.3,1.5,.5,1),color 150ms ease}
+.nav-a{background-image:linear-gradient(#A8401F,#A8401F);background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+.ch:hover{transform:translateY(-20px) rotate(-6deg);color:#A8401F}
+.book:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.nav-a:hover{background-size:100% 2px}
+}
+
+/* Hobby scenes: constant motion is linear; the run eases at each end */
+@keyframes route{from{stroke-dashoffset:560}to{stroke-dashoffset:0}}
+.route{stroke-dasharray:560;animation:route 3.6s var(--ease-in-out) infinite alternate}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+.runner{offset-path:path('M16 128C70 40 120 150 190 84S310 18 384 58');animation:run 3.6s var(--ease-in-out) infinite alternate}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-800px)}}
+.wave-a{animation:wave 9s linear infinite}
+.wave-b{animation:wave 14s linear infinite}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-110px);opacity:0}}
+.bub{animation:bubble 3.4s var(--ease-out) infinite}
+.b2{animation-delay:1.2s}.b3{animation-delay:2.3s}
+
+/* The record */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 2.4s linear infinite}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.eq{transform-origin:bottom;animation:eq 900ms ease-in-out infinite}
+.eq2{animation-delay:-200ms}.eq3{animation-delay:-450ms}.eq4{animation-delay:-650ms}.eq5{animation-delay:-300ms}
+.arm{transition:transform 450ms var(--ease-in-out);transform-origin:20px 20px}
+
+.post-row{transition:background-color 150ms ease}
+.arrow{display:inline-block;transition:transform 150ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+.post-row:hover{background-color:rgba(168,64,31,0.06)}
+.post-row:hover .arrow{transform:translateX(4px)}
+}
+@media (max-width:860px){
+.post-row{grid-template-columns:1fr !important;gap:6px !important}
+.giant{font-size:104px !important}
+.two-col,.exp-grid,.off-grid{grid-template-columns:1fr !important}
+.meta-row{flex-direction:column !important;align-items:flex-start !important}
+.hide-sm{display:none !important}
+.big-h{font-size:52px !important}
+}
+@media (prefers-reduced-motion:reduce){
+.e-lead,.e-kicker,.e-body,.swap-a,.swap-b{animation-name:fadeIn}
+.circle,.write{animation:none}
+.ch,.book,.arm,.press,.flip-inner{transition-duration:0s}
+.route,.runner,.wave-a,.wave-b,.bub,.spin,.eq,.pulse{animation:none}
+}
+</style>
+</helmet>
+<div class="paper" style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #1F1B16; min-height: 100vh; overflow-x: hidden">
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 0 40px">
+
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="12">
+<span class="hide-sm" aria-hidden="true" style="{{m.style}}">+</span>
+</sc-for>
+
+<header class="e-header" style="position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 28px 0">
+<a href="#top" style="color: #1F1B16; text-decoration: none; font-weight: 700; font-size: 22px; letter-spacing: -0.02em">felicia udosen<span style="color: #A8401F">.</span></a>
+<nav class="hide-sm" style="display: grid; grid-template-columns: repeat(2, auto); column-gap: 36px; row-gap: 4px; font-size: 15px">
+<a class="nav-a" href="#curious" style="color: #1F1B16; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8401F; margin-right: 8px">a.</span>Curious about</a>
+<a class="nav-a" href="#reading" style="color: #1F1B16; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8401F; margin-right: 8px">c.</span>Reading</a>
+<a class="nav-a" href="#experiments" style="color: #1F1B16; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8401F; margin-right: 8px">b.</span>Experiments</a>
+<a class="nav-a" href="#off" style="color: #1F1B16; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8401F; margin-right: 8px">d.</span>Off the keyboard</a>
+<a class="nav-a" href="#writing" style="color: #1F1B16; text-decoration: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8401F; margin-right: 8px">e.</span>Writing</a>
+</nav>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid #1F1B16; border-radius: 999px; font-size: 14px; font-weight: 500; background: #FFFDF8"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #2F7A4F"></span>Open to work</span>
+</header>
+
+<section id="top" style="position: relative; padding: 48px 0 140px">
+<span class="e-kicker" style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #5E564B; margin-left: 12px">software engineer, and incurably</span>
+<div style="position: relative; display: inline-block">
+<h1 class="giant e-lead" aria-label="curious" style="margin: 0; font-size: 300px; line-height: 0.9; letter-spacing: -0.065em; font-weight: 700; white-space: nowrap"><span class="ch">c</span><span class="ch">u</span><span class="ch">r</span><span class="ch">i</span><span class="ch">o</span><span class="ch">u</span><span class="ch">s</span><span class="ch" style="color: #A8401F">.</span></h1>
+<svg class="hide-sm" aria-hidden="true" style="position: absolute; left: -40px; top: -24px; width: calc(100% + 60px); height: calc(100% + 60px); overflow: visible; pointer-events: none" viewBox="0 0 1300 330" preserveAspectRatio="none"><path class="circle" d="M640 18C330 4 40 40 22 150c-18 120 300 170 660 166 360-4 610-50 600-170C1270 40 930 6 560 30" stroke="#A8401F" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
+<span class="write hide-sm" style="position: absolute; right: -170px; top: 24px; transform: rotate(6deg); font-family: 'Caveat', cursive; font-size: 42px; color: #A8401F; white-space: nowrap">about AI, mostly</span>
+</div>
+<div class="meta-row e-body" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 56px">
+<p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 34em">Hi, I'm Felicia. I build software with AI inside it, and tools that show what the AI is actually doing. I like owning a feature end to end, from the API to the UI.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E564B">now building: <span style="color: #1F1B16">agent-debugger</span><span class="blink" style="color: #A8401F">_</span></span>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a class="press" href="#experiments" style="display: inline-block; padding: 15px 24px; background: #1F1B16; color: #F6F1E7; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 17px">See my experiments</a>
+<a class="press" href="#hello" style="display: inline-block; padding: 15px 24px; border: 1.5px solid #1F1B16; color: #1F1B16; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 17px; background: #FFFDF8">Say hello</a>
+</div>
+</div>
+</div>
+<span class="e-hint hide-sm" style="position: absolute; left: 0; bottom: 64px; font-family: 'Caveat', cursive; font-size: 26px; color: #5E564B">(go on, hover the letters)</span>
+</section>
+
+<section id="curious" class="two-col" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding: 60px 0 130px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8401F">a.</span>
+<h2 class="big-h" style="margin: 0; font-size: 64px; letter-spacing: -0.035em; font-weight: 700; line-height: 1">Currently curious about</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 32px; color: #A8401F">my brain's open tabs</span>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A342C; max-width: 30em">Most of what I build starts as a question I can't stop thinking about. Click through what's on my mind right now.</p>
+</div>
+<div style="position: relative; justify-self: center; width: 100%; max-width: 520px; padding: 20px 0">
+<div aria-hidden="true" style="position: absolute; inset: 34px -14px -6px 22px; background: #BFD8C2; border-radius: 6px; transform: rotate(4deg); box-shadow: 0 10px 20px rgba(31,27,22,0.12)"></div>
+<div style="position: relative; transform: rotate(-2deg); background: #F4D87A; border-radius: 6px; padding: 38px 38px 30px; box-shadow: 0 16px 28px rgba(31,27,22,0.2), 0 2px 0 rgba(31,27,22,0.12); display: flex; flex-direction: column; gap: 18px; min-height: 300px; box-sizing: border-box">
+<span class="num" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #4A3A12">THOUGHT {{thoughtNumber}} / {{thoughtTotal}}</span>
+<div class="{{thoughtSwap}}" style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 34px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em">{{thought.title}}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 30px; color: #7A2E15">{{thought.note}}</span>
+</div>
+<button type="button" class="press" onClick="{{nextThought}}" style="align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1.5px solid #1F1B16; border-radius: 999px; background: #FFFDF8; color: #1F1B16; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3" stroke="#1F1B16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>next thought
+</button>
+</div>
+</div>
+</section>
+
+<section id="experiments" style="padding: 40px 0 130px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8401F">b.</span>
+<h2 class="big-h" style="margin: 0; font-size: 64px; letter-spacing: -0.035em; font-weight: 700">Experiments</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 32px; color: #A8401F">flip a card for what it taught me</span>
+</div>
+<div class="exp-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+<sc-for list="{{experiments}}" as="exp" hint-placeholder-count="3">
+<div style="perspective: 1400px; height: 470px">
+<div class="flip-inner" style="{{exp.innerStyle}}">
+
+<article class="face" aria-hidden="{{exp.frontHidden}}" style="position: absolute; inset: 0; box-sizing: border-box; background: #FFFDF8; border: 1.5px solid #1F1B16; border-radius: 18px; box-shadow: 6px 6px 0 #1F1B16; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E564B">{{exp.number}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #E4F0E7; color: #1F5A38">Live</span>
+</div>
+<h3 style="margin: 0; font-size: 30px; letter-spacing: -0.02em">{{exp.name}}</h3>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #5E564B">THE QUESTION</span>
+<span style="font-size: 18px; line-height: 1.4; font-weight: 500">{{exp.question}}</span>
+</div>
+<span style="font-size: 16px; line-height: 1.5; color: #3A342C">{{exp.built}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{exp.stack}}" as="tag" hint-placeholder-count="3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 5px 10px; border: 1px solid #CFC5B3; border-radius: 6px; color: #3A342C">{{tag}}</span>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto">
+<div style="display: flex; gap: 18px; font-weight: 600; font-size: 16px">
+<a href="{{exp.live}}">Live demo</a>
+<a href="{{exp.code}}">Code</a>
+</div>
+<button type="button" class="press" onClick="{{exp.flip}}" style="min-height: 44px; padding: 8px 14px; border: 1.5px solid #1F1B16; border-radius: 999px; background: #F4D87A; color: #1F1B16; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer">flip it</button>
+</div>
+</article>
+
+<article class="face" aria-hidden="{{exp.backHidden}}" style="position: absolute; inset: 0; box-sizing: border-box; transform: rotateY(180deg); background: #1F1B16; color: #F6F1E7; border-radius: 18px; box-shadow: 6px 6px 0 #A8401F; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #CFC5B3">{{exp.number}} · {{exp.name}}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 44px; color: #F4D87A; line-height: 1">what it taught me</span>
+<span style="font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">{{exp.learned}}</span>
+<button type="button" class="press" onClick="{{exp.flip}}" style="align-self: flex-start; margin-top: auto; min-height: 44px; padding: 8px 14px; border: 1.5px solid #F6F1E7; border-radius: 999px; background: transparent; color: #F6F1E7; font-family: inherit; font-weight: 600; font-size: 14px; cursor: pointer">flip back</button>
+</article>
+
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="writing" style="padding: 40px 0 130px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8401F">e.</span>
+<h2 class="big-h" style="margin: 0; font-size: 64px; letter-spacing: -0.035em; font-weight: 700">Writing</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 32px; color: #A8401F">things I've figured out and written down</span>
+</div>
+<div style="border-top: 1.5px solid #1F1B16">
+<sc-for list="{{posts}}" as="post" hint-placeholder-count="3">
+<a class="post-row" href="{{post.url}}" style="display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 28px; align-items: baseline; padding: 28px 12px; border-bottom: 1.5px solid #1F1B16; text-decoration: none; color: #1F1B16">
+<span class="num" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5E564B">{{post.date}}</span>
+<span style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2">{{post.title}}</span>
+<span style="font-size: 15px; color: #5E564B">{{post.where}}</span>
+</span>
+<span style="font-weight: 600; font-size: 16px; color: #A8401F; white-space: nowrap">Read <span class="arrow" aria-hidden="true">→</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="reading" class="two-col" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: end; padding: 40px 0 130px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8401F">c.</span>
+<h2 class="big-h" style="margin: 0; font-size: 64px; letter-spacing: -0.035em; font-weight: 700; line-height: 1">Currently reading</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 32px; color: #A8401F">pick a book off the shelf</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 10px; height: 300px; padding: 0 12px; border-bottom: 10px solid #6B4A30">
+<sc-for list="{{books}}" as="book" hint-placeholder-count="4">
+<button type="button" class="book" onClick="{{book.pick}}" aria-pressed="{{book.pressed}}" aria-label="{{book.title}}" style="{{book.spineStyle}}"><span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 230px">{{book.title}}</span></button>
+</sc-for>
+<span aria-hidden="true" style="width: 36px; height: 140px; background: #D9CDB8; border-radius: 4px; transform: rotate(14deg); transform-origin: bottom left; margin-left: 8px"></span>
+</div>
+</div>
+<div style="background: #FFFDF8; border: 1.5px solid #1F1B16; border-radius: 18px; box-shadow: 8px 8px 0 #1F1B16; padding: 32px; min-height: 230px; box-sizing: border-box">
+<div class="{{bookSwap}}" style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5E564B">OPEN ON MY DESK</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">{{book.title}}</span>
+<span style="font-size: 17px; color: #5E564B">{{book.author}}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 28px; color: #A8401F; line-height: 1.2">{{book.note}}</span>
+<a class="press" href="{{book.url}}" style="align-self: flex-start; display: inline-block; margin-top: 6px; padding: 12px 18px; border: 1.5px solid #1F1B16; border-radius: 999px; color: #1F1B16; text-decoration: none; font-weight: 600; font-size: 15px">Open it <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</section>
+
+<section id="off" style="padding: 40px 0 130px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8401F">d.</span>
+<h2 class="big-h" style="margin: 0; font-size: 64px; letter-spacing: -0.035em; font-weight: 700">Off the keyboard</h2>
+</div>
+<div class="off-grid" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch">
+
+<article style="background: #1F1B16; color: #F6F1E7; border-radius: 22px; box-shadow: 6px 6px 0 #A8401F; padding: 32px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #CFC5B3">ON REPEAT</span>
+<span style="font-family: 'Caveat', cursive; font-size: 28px; color: #F4D87A">my song at the moment</span>
+</div>
+<div aria-hidden="true" style="position: relative; width: 300px; height: 300px; align-self: center; margin: 8px 0">
+<div class="spin" style="{{recordStyle}}">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, #151310 0 2px, #2A2620 2px 4px)"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: #A8401F; display: flex; align-items: center; justify-content: center">
+<span style="font-family: 'Caveat', cursive; font-size: 22px; color: #F6F1E7; transform: rotate(-12deg)">felicia's pick</span>
+</div>
+<div style="position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #F6F1E7"></div>
+</div>
+<div class="arm" style="{{armStyle}}">
+<div style="position: absolute; left: 12px; top: 12px; width: 16px; height: 16px; border-radius: 50%; background: #CFC5B3"></div>
+<div style="position: absolute; left: 18px; top: 22px; width: 4px; height: 150px; border-radius: 2px; background: #CFC5B3"></div>
+<div style="position: absolute; left: 12px; top: 168px; width: 16px; height: 26px; border-radius: 4px; background: #F4D87A"></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1">Step Down</span>
+<span style="font-size: 18px; color: #CFC5B3">DJ Nkabza · afro house, 3-step</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: auto">
+<button type="button" class="press" onClick="{{toggleRecord}}" aria-pressed="{{recordPressed}}" style="min-height: 44px; padding: 10px 18px; border: 0; border-radius: 999px; background: #F4D87A; color: #1F1B16; font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer">{{recordLabel}}</button>
+<div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 4px; height: 28px">
+<span class="eq" style="{{eqStyle}}"></span>
+<span class="eq eq2" style="{{eqStyle}}"></span>
+<span class="eq eq3" style="{{eqStyle}}"></span>
+<span class="eq eq4" style="{{eqStyle}}"></span>
+<span class="eq eq5" style="{{eqStyle}}"></span>
+</div>
+</div>
+</article>
+
+<div style="display: flex; flex-direction: column; gap: 28px">
+<article style="background: #F2D3C4; border: 1.5px solid #1F1B16; border-radius: 22px; box-shadow: 6px 6px 0 #1F1B16; padding: 30px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5A2A18">RUNNING</span>
+<span style="font-family: 'Caveat', cursive; font-size: 30px; color: #7A2E15">a baby runner, but I keep showing up</span>
+<div aria-hidden="true" style="position: relative; width: 400px; max-width: 100%; height: 150px">
+<svg width="400" height="160" viewBox="0 0 400 160" style="position: absolute; inset: 0; overflow: visible"><path d="M16 128C70 40 120 150 190 84S310 18 384 58" stroke="#E7B9A4" stroke-width="10" fill="none" stroke-linecap="round"></path><path class="route" d="M16 128C70 40 120 150 190 84S310 18 384 58" stroke="#A8401F" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 12"></path><path d="M384 58V24l18 8-18 8" fill="#A8401F" stroke="#1F1B16" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span class="runner" style="position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1F1B16; border: 3px solid #F6F1E7; box-sizing: border-box"></span>
+</div>
+</article>
+
+<article style="background: #2E6E8E; color: #F6F1E7; border: 1.5px solid #1F1B16; border-radius: 22px; box-shadow: 6px 6px 0 #1F1B16; padding: 30px 30px 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #D3E8F1">SWIMMING</span>
+<span style="font-family: 'Caveat', cursive; font-size: 30px; color: #FCE7A0">I love it. No screens allowed.</span>
+<div aria-hidden="true" style="position: relative; height: 140px; margin: 0 -30px; overflow: hidden">
+<span class="bub" style="position: absolute; left: 22%; bottom: 20px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #D3E8F1"></span>
+<span class="bub b2" style="position: absolute; left: 48%; bottom: 10px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid #D3E8F1"></span>
+<span class="bub b3" style="position: absolute; left: 70%; bottom: 24px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #D3E8F1"></span>
+<svg class="wave-b" width="1600" height="140" viewBox="0 0 1600 140" style="position: absolute; left: 0; bottom: 0"><path d="M0 50Q50 22 100 50T200 50T300 50T400 50T500 50T600 50T700 50T800 50T900 50T1000 50T1100 50T1200 50T1300 50T1400 50T1500 50T1600 50V140H0Z" fill="#5A9BB8"></path></svg>
+<svg class="wave-a" width="1600" height="140" viewBox="0 0 1600 140" style="position: absolute; left: 0; bottom: 0"><path d="M0 86Q50 60 100 86T200 86T300 86T400 86T500 86T600 86T700 86T800 86T900 86T1000 86T1100 86T1200 86T1300 86T1400 86T1500 86T1600 86V140H0Z" fill="#8CC3D8"></path></svg>
+</div>
+</article>
+</div>
+
+</div>
+</section>
+
+<footer id="hello" style="padding: 60px 0 90px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start">
+<h2 style="margin: 0; font-size: 150px; letter-spacing: -0.055em; font-weight: 700; line-height: 0.9"><span class="ch">S</span><span class="ch">a</span><span class="ch">y</span> <span class="ch">h</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">o</span><span class="ch" style="color: #A8401F">.</span></h2>
+<span style="font-family: 'Caveat', cursive; font-size: 34px; color: #A8401F">open to remote roles, and always up for a chat</span>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="press" href="https://www.linkedin.com/in/felicia-udosen/" style="display: inline-block; padding: 15px 24px; background: #1F1B16; color: #F6F1E7; border-radius: 12px; text-decoration: none; font-weight: 600">LinkedIn</a>
+<a class="press" href="https://github.com/Liciacodes" style="display: inline-block; padding: 15px 24px; border: 1.5px solid #1F1B16; color: #1F1B16; border-radius: 12px; text-decoration: none; font-weight: 600; background: #FFFDF8">GitHub</a>
+<a class="press" href="https://x.com/liciacodes_" style="display: inline-block; padding: 15px 24px; border: 1.5px solid #1F1B16; color: #1F1B16; border-radius: 12px; text-decoration: none; font-weight: 600; background: #FFFDF8">X</a>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E564B; margin-top: 40px">© 2026 Felicia Udosen</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4650}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { thought: 0, flipped: {}, book: 0, playing: false };
+  }
+  renderVals() {
+    const s = this.state || {};
+    const thoughts = [
+      { title: 'AI agents that can show their work', note: 'so I built a debugger for them' },
+      { title: 'Talking to software instead of clicking it', note: 'this is how Relay started' },
+      { title: 'MCP, and giving AI real tools to use', note: 'reading the docs right now' },
+      { title: 'Making AI output something you can trust', note: 'ReviewPal checks every comment first' },
+      { title: 'Controlling real things with AI', note: 'my TV might be next' }
+    ];
+    const ti = s.thought || 0;
+    const flipped = s.flipped || {};
+    const exps = [
+      { number: 'EXP. 01', name: 'Agent Debugger', question: 'Why did my AI agent do that?', built: 'Records every step an agent takes, draws it as a timeline and flags what went wrong. Like the Network tab, but for an AI agent.', learned: 'Agents can be confidently wrong. Mine found the bug, then reached for a tool it does not have.', stack: ['Next.js', 'TypeScript', 'Prisma', 'Postgres'], live: 'https://agent-debugger-rho.vercel.app', code: 'https://github.com/Liciacodes/agent-debugger' },
+      { number: 'EXP. 02', name: 'Relay', question: 'Can I just ask my GitHub what changed, out loud?', built: 'A voice assistant for GitHub that answers questions about my repos, with the exact commits and pull requests behind each answer.', learned: 'Voice has its own rules. Nobody wants to hear a commit hash read aloud.', stack: ['Next.js', 'TypeScript', 'Groq'], live: 'https://relay-one-rosy.vercel.app', code: 'https://github.com/Liciacodes/relay' },
+      { number: 'EXP. 03', name: 'ReviewPal', question: 'Can an AI leave useful code review comments?', built: 'A GitHub App that reads pull requests and posts line-by-line review comments.', learned: 'AI output needs checking. Every comment is validated before it gets posted.', stack: ['Express', 'TypeScript', 'Postgres', 'Groq'], live: 'https://reviewpal.vercel.app', code: 'https://github.com/Liciacodes/reviewpal' }
+    ];
+    const experiments = exps.map((e, i) => {
+      const isFlipped = !!flipped[i];
+      return Object.assign({}, e, {
+        innerStyle: 'position: relative; height: 100%; transform: rotateY(' + (isFlipped ? '180deg' : '0deg') + ');',
+        frontHidden: isFlipped ? 'true' : 'false',
+        backHidden: isFlipped ? 'false' : 'true',
+        flip: () => {
+          const next = Object.assign({}, (this.state && this.state.flipped) || {});
+          next[i] = !next[i];
+          this.setState({ flipped: next });
+        }
+      });
+    });
+    const shelf = [
+      { title: 'MCP: Server concepts', author: 'Model Context Protocol docs', note: 'how AI apps get real tools to use', url: 'https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts', color: '#A8401F', text: '#FFFDF8', h: 256, w: 62 },
+      { title: 'Backend from First Principles', author: 'HTTP, CORS and HTTPS from the ground up', note: 'the backend, one layer at a time', url: 'https://backend-from-first-principle.vercel.app/01-http-and-cors/#ssl-tls--https', color: '#2F5D50', text: '#FFFDF8', h: 230, w: 56 },
+      { title: 'Front End System Design', author: 'GreatFrontEnd playbook', note: 'designing frontends, not just building them', url: 'https://www.greatfrontend.com/front-end-system-design-playbook/types-of-questions', color: '#E8C77E', text: '#1F1B16', h: 244, w: 66 }
+    ];
+    const bi = s.book || 0;
+    const books = shelf.map((b, i) => ({
+      title: b.title,
+      pressed: bi === i ? 'true' : 'false',
+      pick: () => this.setState({ book: i }),
+      spineStyle: 'display: flex; align-items: center; justify-content: center; width: ' + b.w + 'px; height: ' + b.h + 'px; padding: 12px 0; box-sizing: border-box; border: 1.5px solid #1F1B16; border-bottom: 0; border-radius: 4px 4px 0 0; background: ' + b.color + '; color: ' + b.text + '; font-family: inherit; cursor: pointer;' + (bi === i ? ' transform: translateY(-26px) rotate(-3deg); box-shadow: 4px 0 0 #1F1B16;' : '')
+    }));
+    const playing = !!s.playing;
+    const marks = [];
+    [96, 352, 608].forEach((y) => [40, 296, 552, 808, 1064, 1240].forEach((x) => {
+      marks.push({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; font-family: JetBrains Mono, monospace; font-size: 14px; color: #C9BEA9; pointer-events: none' });
+    }));
+    return {
+      marks: marks,
+      thought: thoughts[ti],
+      thoughtNumber: ti + 1,
+      thoughtTotal: thoughts.length,
+      thoughtSwap: ti % 2 === 0 ? 'swap-a' : 'swap-b',
+      nextThought: () => this.setState({ thought: (ti + 1) % thoughts.length }),
+      experiments: experiments,
+      books: books,
+      book: shelf[bi],
+      bookSwap: bi % 2 === 0 ? 'swap-a' : 'swap-b',
+      posts: [
+        { date: '[Month Year]', title: '[Your article title]', where: '[Hashnode, Medium, your blog...]', url: '#writing' },
+        { date: '[Month Year]', title: '[Your article title]', where: '[Where it was published]', url: '#writing' },
+        { date: '[Month Year]', title: '[Your article title]', where: '[Where it was published]', url: '#writing' }
+      ],
+      toggleRecord: () => this.setState({ playing: !playing }),
+      recordPressed: playing ? 'true' : 'false',
+      recordLabel: playing ? 'lift the needle' : 'drop the needle',
+      recordStyle: 'position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 10px 30px rgba(0,0,0,0.45); animation-play-state: ' + (playing ? 'running' : 'paused') + ';',
+      armStyle: 'position: absolute; right: -36px; top: -20px; width: 40px; height: 200px; transform: rotate(' + (playing ? '18deg' : '-8deg') + ');',
+      eqStyle: 'display: block; width: 5px; height: 28px; border-radius: 2px; background: #F4D87A; animation-play-state: ' + (playing ? 'running' : 'paused') + '; opacity: ' + (playing ? '1' : '0.4') + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>

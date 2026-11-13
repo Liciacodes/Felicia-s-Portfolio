@@ -20,7 +20,7 @@ function NavLinks({ to, label, icon: Icon, onClick, active, underlineId }) {
           weight="light"
           className={`${
             active ? "text-ink" : "text-accent"
-          } group-hover:text-ink transition-colors duration-base ease-signature mt-[-7px]`}
+          } group-hover:text-ink transition-colors duration-200 ease-signature mt-[-7px]`}
         />
       )}
       {active && (

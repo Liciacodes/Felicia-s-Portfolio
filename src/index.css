@@ -9,18 +9,47 @@
 }
 
 :root {
-  font-family: "Overpass Mono", sans-serif;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light;
-  color: #592c03;
+  color: #2a1706;
   background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Same curves as the Tailwind ease-signature and ease-morph tokens. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-morph: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  /* No grey flash on tap; every pressable element has its own press state. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Keeps content clear of the notch when a phone is held sideways. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Taps fire straight away instead of waiting for a possible double-tap. */
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* A long press on a control shouldn't select its label. */
+button {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 :focus-visible {
@@ -28,6 +57,253 @@
   outline-offset: 3px;
 }
 
+/* Press feedback: anything pressable answers the press. */
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+
+.press-colors {
+  transition:
+    transform 160ms var(--ease-out),
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.press:active,
+.press-colors:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hero ---------- */
+
+.hero-name {
+  /* Always the display cut, so the letter widths (and the fit) don't change with size. */
+  font-variation-settings: "opsz" 96;
+  line-height: 0.9;
+}
+
+/* Each line's size follows the hero's content width: the screen width minus
+   the hero's side padding (and any notch), up to 1200px. --fit is set per
+   line in Hero.jsx. */
+.hero-name-line {
+  /* The hero's side padding: px-4 sm:px-6 lg:px-10 in Hero.jsx. */
+  --gutter: 16px;
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(
+    calc(var(--fit) * 256px),
+    calc(
+      var(--fit) *
+        (
+          100vw - 2 * var(--gutter) - env(safe-area-inset-left, 0px) -
+            env(safe-area-inset-right, 0px)
+        )
+    ),
+    calc(var(--fit) * 1200px)
+  );
+  /* Set here, not on the heading, so the em values follow this line's size. */
+  letter-spacing: -0.03em;
+  /* Pulls the first letter left by its built-in side gap so the big type
+     lines up with the text below it. */
+  margin-left: -0.031em;
+}
+
+@media (min-width: 640px) {
+  .hero-name-line {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-name-line {
+    --gutter: 40px;
+  }
+}
+
+/* Letters jump under the mouse. Mouse devices only: a tap would leave them
+   stuck. The outer letter box stays put and takes the hover, so a letter
+   that jumps away from the pointer doesn't drop back and jitter. */
+.ch {
+  display: inline-block;
+}
+
+.ch-glyph {
+  display: inline-block;
+  transition:
+    transform 380ms cubic-bezier(0.3, 1.5, 0.5, 1),
+    color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ch:hover > .ch-glyph {
+    transform: translateY(-0.07em) rotate(-6deg);
+    color: #f7861d;
+  }
+}
+
+/* The one staged moment: plays once when the page loads. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-lead {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes hero-support {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.enter-fade {
+  animation: fade-in 400ms ease backwards;
+}
+
+.enter-lead {
+  animation: hero-lead 600ms var(--ease-out) backwards;
+}
+
+.enter-support {
+  animation: hero-support 500ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 1) * 80ms);
+}
+
+/* ---------- Project flip cards ---------- */
+
+.flip {
+  perspective: 1400px;
+}
+
+/* Both sides share one grid cell, so the card is as tall as its taller side. */
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-morph);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Bookshelf ---------- */
+
+.book {
+  transform-origin: bottom center;
+  transition:
+    transform 250ms var(--ease-morph),
+    scale 160ms var(--ease-out);
+}
+
+.book[aria-pressed="true"] {
+  transform: translateY(-22px) rotate(-3deg);
+}
+
+.book:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book:hover:not([aria-pressed="true"]) {
+    transform: translateY(-8px);
+  }
+}
+
+/* The title runs up the spine; up to two lines, cut with "…" if it doesn't fit. */
+.book-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--spine-length);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  /* A title with no spaces still wraps onto the second line. */
+  overflow-wrap: anywhere;
+}
+
+/* A short blur bridges the old and new book details. */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+.swap-in {
+  animation: swap-in 200ms var(--ease-out) backwards;
+}
+
+/* ---------- Record ---------- */
+
+.record-grooves {
+  background: repeating-radial-gradient(
+    circle,
+    #151310 0 2px,
+    #2a2620 2px 4px
+  );
+}
+
+.tone-arm {
+  /* The pivot, as a share of the record's width. */
+  transform-origin: 6.67cqw 6.67cqw;
+  transform: rotate(-8deg);
+  transition: transform 450ms var(--ease-morph);
+}
+
+.tone-arm.is-playing {
+  transform: rotate(18deg);
+}
+
+/* ---------- Writing ---------- */
+
+/* Writing.jsx is left untouched; these rules only bring it onto the shared
+   page width so it lines up with the other sections. */
+#writing {
+  max-width: none;
+  padding-inline: 1rem;
+}
+
+#writing > div {
+  max-width: 1200px;
+}
+
+@media (min-width: 640px) {
+  #writing {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  #writing {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Still used by DecodeText's optional cursor. */
 @keyframes blink {
   50% {
     opacity: 0;
@@ -52,5 +328,44 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Gentler, not gone: the hero fades in without moving. */
+  .enter-lead,
+  .enter-support {
+    animation-name: fade-in;
+    animation-duration: 300ms !important;
+  }
+
+  .ch:hover > .ch-glyph,
+  .press:active,
+  .press-colors:active {
+    transform: none;
+  }
+
+  .book:active {
+    scale: none;
+  }
+
+  /* The card doesn't turn; the two sides cross-fade instead. */
+  .flip-inner,
+  .flip-inner.is-flipped,
+  .flip-back {
+    transform: none;
+  }
+
+  .flip-face {
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+    transition: opacity 200ms ease !important;
+  }
+
+  .flip-back,
+  .is-flipped > .flip-front {
+    opacity: 0;
+  }
+
+  .is-flipped > .flip-back {
+    opacity: 1;
   }
 }

@@ -4,6 +4,8 @@ import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Writing from "./components/Writing";
 import Skills from "./components/Skills";
+import Reading from "./components/Reading";
+import OnRepeat from "./components/OnRepeat";
 import Contact from "./components/Contact";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
@@ -25,6 +27,8 @@ function App() {
           <Projects />
           <Writing />
           <Skills />
+          <Reading />
+          <OnRepeat />
           <Contact />
         </main>
         <Footer />

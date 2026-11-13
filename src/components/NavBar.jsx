@@ -3,8 +3,8 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
-  useSpring,
 } from "framer-motion";
 import NavLinks from "./NavLinks";
 import {
@@ -31,12 +31,11 @@ export default function NavBar({ scrollToSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("hero");
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const { scrollY } = useScroll();
+  const reduceMotion = useReducedMotion();
+  // Where the phone menu slides in from. Written as a full transform so the
+  // browser can run it off the main thread; with reduced motion it only fades.
+  const menuClosed = reduceMotion ? "translateY(0px)" : "translateY(-12px)";
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setScrolled(y > 8);
@@ -89,17 +88,12 @@ export default function NavBar({ scrollToSection }) {
 
   return (
     <>
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: progress }}
-        className="fixed top-0 inset-x-0 h-[2px] bg-accent origin-left z-50"
-      />
       <nav
-        className={`sticky top-0 z-30 w-full bg-white border-b transition-colors duration-base ease-signature ${
+        className={`sticky -top-px z-30 w-full bg-white border-b pt-[calc(env(safe-area-inset-top)+1px)] transition-colors duration-base ease-signature ${
           scrolled ? "border-sand/40" : "border-transparent"
         }`}
       >
-        <div className="relative z-10 flex items-end justify-between h-[69px] py-4 px-4 sm:px-6 md:px-12 lg:px-16 bg-white">
+        <div className="relative z-10 flex items-end justify-between h-[69px] py-4 px-4 sm:px-6 lg:px-[max(2.5rem,calc((100%-1200px)/2))] bg-white">
           <a
             href="#hero"
             aria-label="Felicia Udosen, back to top"
@@ -143,9 +137,9 @@ export default function NavBar({ scrollToSection }) {
               />
               <motion.div
                 key="menu"
-                initial={{ opacity: 0, y: -12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
+                initial={{ opacity: 0, transform: menuClosed }}
+                animate={{ opacity: 1, transform: "translateY(0px)" }}
+                exit={{ opacity: 0, transform: menuClosed }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute top-full inset-x-0 flex flex-col items-center space-y-6 bg-white p-6 shadow-lg md:hidden"
               >

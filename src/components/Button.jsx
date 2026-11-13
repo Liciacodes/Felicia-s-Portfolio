@@ -2,8 +2,7 @@
 import React from "react";
 
 const VARIANTS = {
-  solid:
-    "bg-black text-white hover:bg-gradient-to-r from-[#000000] to-[#613309]",
+  solid: "bg-ink text-white hover:bg-gradient-to-r from-ink to-[#613309]",
   outline: "border border-ink text-ink hover:bg-ink hover:text-white",
 };
 
@@ -20,17 +19,17 @@ export default function Button({
   return (
     <Tag
       href={href}
-      className={`group ${VARIANTS[variant]} cursor-pointer w-full lg:w-[241px] h-[54px] flex items-center justify-between gap-4 px-[22px] py-[18px] font-normal text-[18px] transition-colors duration-base ease-signature`}
+      className={`group press-colors ${VARIANTS[variant]} cursor-pointer w-full lg:w-[241px] h-[54px] rounded-xl flex items-center justify-between gap-4 px-[22px] py-[18px] font-normal text-[18px]`}
       {...props}
     >
       <span className="whitespace-nowrap">{label}</span>
       {Icon && (
         <span
-          className={`ml-auto pl-2 transition-transform duration-base ease-signature ${iconHover}`}
+          className={`ml-auto pl-2 transition-transform duration-200 ease-signature ${iconHover}`}
         >
           {React.cloneElement(Icon, {
             className:
-              "text-accent group-hover:text-white transition-colors duration-base ease-signature",
+              "text-accent group-hover:text-white transition-colors duration-200",
           })}
         </span>
       )}

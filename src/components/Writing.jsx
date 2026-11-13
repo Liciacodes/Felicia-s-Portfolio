@@ -1,9 +1,7 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowSquareOut } from "phosphor-react";
 import SectionTitle from "./SectionTitle";
 import articles from "../data/articles.json";
-import { fadeInUp, staggerContainer, viewportOnce } from "../lib/motion";
 
 const PUBLICATION_URL = "https://liciacodes.hashnode.dev";
 
@@ -23,7 +21,7 @@ function ArticleCard({ post, featured }) {
       href={post.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group flex flex-col justify-between h-full rounded-lg border p-5 hover:-translate-y-1 transition duration-base ease-signature ${
+      className={`group flex flex-col justify-between h-full rounded-lg border p-5 hover:-translate-y-1 transition duration-200 ease-signature ${
         featured
           ? "border-accent bg-accent/5 hover:bg-accent/10"
           : "border-sand/40 hover:border-accent/50"
@@ -84,23 +82,16 @@ export default function Writing() {
             .
           </p>
         ) : (
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-5"
-            variants={staggerContainer(0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ ...viewportOnce, amount: 0.05 }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {sortedArticles.map((post, index) => (
-              <motion.div
+              <div
                 key={post.url}
-                variants={fadeInUp}
                 className={index === 0 ? "md:col-span-2" : undefined}
               >
                 <ArticleCard post={post} featured={index === 0} />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

@@ -54,13 +54,6 @@ A type specimen website built for Udi Foundry to showcase and sell the Touki Gro
 
 **Live:** https://www.udifoundry.com/fonts/touki-grotesk · **Code:** https://github.com/Liciacodes/Udi-Foundry-V1
 
-### 6. MathStreak
-A daily maths quiz. One AI-generated question a day; answer it to keep your streak alive.
-
-**Technologies:** React, TypeScript, Node.js, Express, Prisma, PostgreSQL, Groq AI API
-
-**Live:** https://maths-streak-client.vercel.app/quiz · **Code:** https://github.com/Liciacodes/MathsStreak-client
-
 ## Contact
 
 - **Email:** udosenfelicia@gmail.com

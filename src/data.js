@@ -1,4 +1,6 @@
 import { FaLinkedin, FaTwitterSquare, FaGithub } from "react-icons/fa";
+import agentDebuggerShot from "./videos/agent-debugger.jpg";
+import relayShot from "./videos/relay.jpg";
 import reviewPalVideo from "./videos/reviewpal.mp4";
 import reviewPalPoster from "./videos/reviewpal-poster.webp";
 import flowboardVideo from "./videos/flowboard.mp4";
@@ -10,13 +12,35 @@ import intellidocVideo from "./videos/intellidoc.mp4";
 import intellidocPoster from "./videos/intellidoc-poster.jpg";
 import toukiVideo from "./videos/touki.mp4";
 import toukiPoster from "./videos/touki-poster.jpg";
-import mathStreakVideo from "./videos/maths-streak.mp4";
-import mathStreakPoster from "./videos/maths-streak-poster.webp";
 
 export const EMAIL = "udosenfelicia@gmail.com";
-export const RESUME_URL = "/Felicia_Udosen_Frontend_Developer.pdf";
+export const RESUME_URL = "/Felicia_Udosen_Software_Engineer.pdf";
 
+// A project with a `lesson` gets a flip card: the lesson is shown on the back.
+// In a lesson, text between backticks is shown in the mono font.
 export const projects = [
+  {
+    title: "Agent Debugger",
+    description:
+      "Like the Network tab in browser DevTools, but for an AI agent. It records every step an agent takes, shows it as a timeline, and flags problems like failed or made-up tool calls.",
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind"],
+    link: "https://agent-debugger-rho.vercel.app",
+    media: { type: "image", src: agentDebuggerShot },
+    githubLink: "https://github.com/Liciacodes/agent-debugger",
+    lesson:
+      "An agent in my test run called `write_file`, a tool that doesn't exist. I would never have caught that in the logs. Now the debugger flags it for me.",
+  },
+  {
+    title: "Relay",
+    description:
+      "A voice assistant for GitHub. You ask what changed in your repos and hear the answer, with links to the exact commits and pull requests.",
+    technologies: ["Next.js", "TypeScript", "Groq"],
+    link: "https://relay-one-rosy.vercel.app",
+    media: { type: "image", src: relayShot },
+    githubLink: "https://github.com/Liciacodes/relay",
+    lesson:
+      "I don't trust a model to change my GitHub on its own. So Relay only drafts the issue, and I press confirm.",
+  },
   {
     title: "ReviewPal",
     description:
@@ -36,6 +60,8 @@ export const projects = [
     media: { type: "video", src: reviewPalVideo, poster: reviewPalPoster },
     githubLink: "https://github.com/Liciacodes/reviewpal",
     caseStudyUrl: "https://github.com/Liciacodes/reviewpal#readme",
+    lesson:
+      "GitHub can send the same event twice. So ReviewPal checks if it has already seen it before it reviews anything.",
   },
   {
     title: "Flowboard",
@@ -110,24 +136,40 @@ export const projects = [
     media: { type: "video", src: toukiVideo, poster: toukiPoster },
     githubLink: "https://github.com/Liciacodes/Udi-Foundry-V1",
   },
+];
+
+// A book without a `url` shows no "Open it" link.
+export const books = [
   {
-    title: "MathStreak",
-    description:
-      "A daily maths quiz. Each day the Groq AI API generates one fresh question; answer it to keep your streak alive. A React and TypeScript client talks to an Express API that stores questions and streaks in PostgreSQL through Prisma.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "Prisma",
-      "PostgreSQL",
-      "Groq AI API",
-    ],
-    link: "https://maths-streak-client.vercel.app/quiz",
-    media: { type: "video", src: mathStreakVideo, poster: mathStreakPoster },
-    githubLink: "https://github.com/Liciacodes/MathsStreak-client",
+    title: "MCP: Server concepts",
+    source: "Model Context Protocol docs",
+    url: "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+  },
+  {
+    title: "Backend from First Principles",
+    source: "HTTP, CORS and HTTPS",
+    url: "https://backend-from-first-principle.vercel.app/01-http-and-cors/#ssl-tls--https",
+  },
+  {
+    title: "Front End System Design",
+    source: "GreatFrontEnd playbook",
+    url: "https://www.greatfrontend.com/front-end-system-design-playbook/types-of-questions",
+  },
+  {
+    title:
+      "Never Split the Difference: Negotiating As If Your Life Depended On It",
+    source: "by Chris Voss with Tahl Raz",
   },
 ];
+
+// `youtubeId` is the part after "v=" in the song's YouTube address. The record
+// plays it through YouTube's own embedded player; no audio is stored here.
+export const onRepeat = {
+  title: "Step Down",
+  artist: "DJ Nkabza",
+  genre: "afro house, 3-step",
+  youtubeId: "pDkDsurdwzk",
+};
 
 export const skillGroups = [
   {
@@ -160,6 +202,10 @@ export const skillGroups = [
   {
     title: "Tools & Testing",
     skills: ["Git", "GitHub", "Vitest", "Supertest", "Postman"],
+  },
+  {
+    title: "AI",
+    skills: ["LLM APIs", "AI agents", "Tool calling", "Streaming"],
   },
 ];
 
