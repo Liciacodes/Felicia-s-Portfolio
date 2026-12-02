@@ -5,7 +5,7 @@ import {
   ArrowsClockwise,
   ArrowUpRight,
 } from "phosphor-react";
-import { projects } from "../data";
+import { featuredProject, moreProjects, projects } from "../data";
 import SectionTitle from "./SectionTitle";
 import TechPill from "./TechPill";
 
@@ -27,7 +27,12 @@ const withCode = (text) =>
     )
   );
 
-const mediaClass = "w-full h-full object-cover object-top";
+// Media is cropped from the top unless the project asks for a centred crop
+// with `media.position: "center"`.
+const mediaClass = (media) =>
+  `w-full h-full object-cover ${
+    media.position === "center" ? "object-center" : "object-top"
+  }`;
 
 function ProjectVideo({ project }) {
   const videoRef = useRef(null);
@@ -50,7 +55,7 @@ function ProjectVideo({ project }) {
       src={project.media.src}
       poster={project.media.poster}
       aria-label={`${project.title} demo`}
-      className={mediaClass}
+      className={mediaClass(project.media)}
       preload="none"
       controls={reduceMotion}
       loop
@@ -88,7 +93,7 @@ function ProjectMedia({ project }) {
     <img
       src={project.media.src}
       alt={`${project.title} preview`}
-      className={mediaClass}
+      className={mediaClass(project.media)}
       loading="lazy"
       onError={() => setImageFailed(true)}
     />
@@ -96,7 +101,10 @@ function ProjectMedia({ project }) {
 }
 
 // A card flips only when its project has a lesson to show on the back.
-function ProjectCard({ project }) {
+// A featured card spans the full width; on large screens its media sits on
+// the left and its text on the right. On smaller screens it stacks like the
+// others.
+function ProjectCard({ project, featured = false }) {
   const [flipped, setFlipped] = useState(false);
   const flipButton = useRef(null);
   const flipBackButton = useRef(null);
@@ -124,11 +132,30 @@ function ProjectCard({ project }) {
     <article className="flip">
       <div className={`flip-inner ${flipped ? "is-flipped" : ""}`}>
         <div
-          className="flip-face flip-front flex flex-col rounded-2xl bg-white border border-ink/10 shadow-soft overflow-hidden"
+          className={`flip-face flip-front flex flex-col rounded-2xl bg-white border border-ink/10 shadow-soft overflow-hidden ${
+            featured ? "lg:flex-row" : ""
+          }`}
           {...hidden(flipped)}
         >
-          <div className="aspect-[16/10] bg-sand/15 border-b border-ink/10 overflow-hidden">
-            <ProjectMedia project={project} />
+          <div
+            className={`aspect-[16/10] bg-sand/15 border-b border-ink/10 overflow-hidden ${
+              featured
+                ? "lg:relative lg:w-1/2 lg:shrink-0 lg:aspect-auto lg:min-h-[375px] lg:border-b-0 lg:border-r"
+                : ""
+            }`}
+          >
+            {/* On large screens the text sets the featured card's height and
+                the media fills it, so a tall video can't stretch the card.
+                The 375px minimum keeps the box no wider than 16:10 (it is at
+                most 600px wide), so a 16:10 video is never cropped top or
+                bottom. */}
+            {featured ? (
+              <div className="w-full h-full lg:absolute lg:inset-0">
+                <ProjectMedia project={project} />
+              </div>
+            ) : (
+              <ProjectMedia project={project} />
+            )}
           </div>
 
           <div className="flex flex-col flex-grow p-5 md:p-7">
@@ -185,7 +212,7 @@ function ProjectCard({ project }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center min-h-[44px] text-ink text-[15px] font-medium underline-offset-4 hover:underline"
                 >
-                  View on Github
+                  View on GitHub
                 </a>
               )}
 
@@ -216,7 +243,7 @@ function ProjectCard({ project }) {
             <p className="text-[18px] md:text-[20px] font-medium text-white/70 mt-8 md:mt-14">
               What it taught me
             </p>
-            <p className="text-[26px] md:text-[34px] font-semibold leading-[1.2] tracking-[-0.02em] mt-3 mb-8">
+            <p className="max-w-3xl text-[26px] md:text-[34px] font-semibold leading-[1.2] tracking-[-0.02em] mt-3 mb-8">
               {withCode(project.lesson)}
             </p>
             <button
@@ -235,9 +262,74 @@ function ProjectCard({ project }) {
   );
 }
 
+// Smaller projects: a name, one sentence and the links. No media, no flip.
+function MoreProjects() {
+  if (moreProjects.length === 0) return null;
+
+  return (
+    <div className="mt-14 md:mt-20">
+      <h3 className="text-[26px] md:text-[30px] font-bold text-ink leading-tight tracking-[-0.02em]">
+        More projects
+      </h3>
+
+      <ul className="mt-4 md:mt-6 border-b border-ink/10">
+        {moreProjects.map((project) => (
+          <li
+            key={project.title}
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-x-8 gap-y-2 py-5 border-t border-ink/10"
+          >
+            <div className="min-w-0">
+              <h4 className="text-[20px] md:text-[22px] font-bold text-ink leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
+                {project.title}
+              </h4>
+              <p className="text-ink text-[16px] md:text-[17px] leading-relaxed mt-1">
+                {firstSentence(project.description)}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 shrink-0">
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 min-h-[44px] text-ink text-[15px] font-medium underline-offset-4 hover:underline"
+                >
+                  View live
+                  <span className="sr-only"> {project.title}</span>
+                  <ArrowUpRight
+                    size={16}
+                    weight="bold"
+                    className="text-accentText transition-transform duration-200 ease-signature group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
+
+              {project.githubLink && (
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] text-ink text-[15px] font-medium underline-offset-4 hover:underline"
+                >
+                  View on GitHub
+                  <span className="sr-only"> {project.title}</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Projects() {
+  // The heading counts the featured card and the grid, not the short list.
+  const projectCount = projects.length + (featuredProject ? 1 : 0);
+
   // With nothing to show, a heading over an empty space would look broken.
-  if (projects.length === 0) return null;
+  if (projectCount === 0 && moreProjects.length === 0) return null;
 
   return (
     <section
@@ -245,13 +337,21 @@ function Projects() {
       className="w-full px-4 sm:px-6 lg:px-10 mt-20 md:mt-[148px] scroll-mt-24"
     >
       <div className="w-full max-w-[1200px] mx-auto">
-        <SectionTitle title={"Projects "} projectNumber={projects.length} />
+        <SectionTitle title={"Projects "} projectNumber={projectCount} />
+
+        {featuredProject && (
+          <div className="mb-6 md:mb-8">
+            <ProjectCard project={featuredProject} featured />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
         </div>
+
+        <MoreProjects />
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { FaLinkedin, FaTwitterSquare, FaGithub } from "react-icons/fa";
 import agentDebuggerShot from "./videos/agent-debugger.jpg";
-import relayShot from "./videos/relay.jpg";
 import reviewPalVideo from "./videos/reviewpal.mp4";
 import reviewPalPoster from "./videos/reviewpal-poster.webp";
 import flowboardVideo from "./videos/flowboard.mp4";
@@ -8,39 +7,48 @@ import flowboardPoster from "./videos/flowboard-poster.webp";
 import triageVideo from "./videos/triage.mp4";
 import triagePoster from "./videos/triage-poster.webp";
 import squadMapPoster from "./videos/squadmap-poster.webp";
-import intellidocVideo from "./videos/intellidoc.mp4";
-import intellidocPoster from "./videos/intellidoc-poster.jpg";
 import toukiVideo from "./videos/touki.mp4";
 import toukiPoster from "./videos/touki-poster.jpg";
+import askVideo from "./videos/ask.mp4";
+import askPoster from "./videos/ask-poster.jpg";
 
 export const EMAIL = "udosenfelicia@gmail.com";
 export const RESUME_URL = "/Felicia_Udosen_Software_Engineer.pdf";
 
 // A project with a `lesson` gets a flip card: the lesson is shown on the back.
 // In a lesson, text between backticks is shown in the mono font.
+
+// Shown first, as one wide card above the grid.
+export const featuredProject = {
+  title: "Ask",
+  description:
+    'An AI assistant for your reminders and notes. Press Ctrl+K and type what you need, like "remind me to call the bank Friday at 10". Ask turns it into a reminder, puts it on your week, and sends a notification when it\'s due, even with the app closed.',
+  technologies: [
+    "Next.js",
+    "TypeScript",
+    "Vercel AI SDK",
+    "Groq",
+    "Prisma",
+    "PostgreSQL",
+    "Web Push",
+    "Upstash QStash",
+    "Playwright",
+  ],
+  link: "https://ask-pi-pearl.vercel.app",
+  // The phone fills the video's full height, so crop from the centre.
+  media: {
+    type: "video",
+    src: askVideo,
+    poster: askPoster,
+    position: "center",
+  },
+  githubLink: "https://github.com/Liciacodes/ask",
+  lesson:
+    "The hard part of a reminder app isn't the AI. It's sending each reminder exactly once, on time, to a phone where the app is closed.",
+};
+
+// The grid under the featured card, in this order.
 export const projects = [
-  {
-    title: "Agent Debugger",
-    description:
-      "Like the Network tab in browser DevTools, but for an AI agent. It records every step an agent takes, shows it as a timeline, and flags problems like failed or made-up tool calls.",
-    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind"],
-    link: "https://agent-debugger-rho.vercel.app",
-    media: { type: "image", src: agentDebuggerShot },
-    githubLink: "https://github.com/Liciacodes/agent-debugger",
-    lesson:
-      "An agent in my test run called `write_file`, a tool that doesn't exist. I would never have caught that in the logs. Now the debugger flags it for me.",
-  },
-  {
-    title: "Relay",
-    description:
-      "A voice assistant for GitHub. You ask what changed in your repos and hear the answer, with links to the exact commits and pull requests.",
-    technologies: ["Next.js", "TypeScript", "Groq"],
-    link: "https://relay-one-rosy.vercel.app",
-    media: { type: "image", src: relayShot },
-    githubLink: "https://github.com/Liciacodes/relay",
-    lesson:
-      "I don't trust a model to change my GitHub on its own. So Relay only drafts the issue, and I press confirm.",
-  },
   {
     title: "ReviewPal",
     description:
@@ -53,7 +61,7 @@ export const projects = [
       "PostgreSQL",
       "Prisma",
       "GitHub App",
-      "Groq AI",
+      "Groq",
       "Vitest",
     ],
     link: "https://reviewpal.vercel.app",
@@ -64,22 +72,21 @@ export const projects = [
       "GitHub can send the same event twice. So ReviewPal checks if it has already seen it before it reviews anything.",
   },
   {
-    title: "Flowboard",
+    title: "Agent Debugger",
     description:
-      "A visual workflow editor. Build automations on a canvas, validate them, and run them. Every run lights up the path it takes, and each condition explains in plain words why it chose YES or NO.",
+      "Like the Network tab in browser DevTools, but for an AI agent. It records every step an agent takes, shows it as a timeline, and flags problems like failed or made-up tool calls.",
     technologies: [
-      "React",
+      "Next.js",
       "TypeScript",
-      "React Flow",
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
       "Prisma",
       "PostgreSQL",
+      "Tailwind CSS",
     ],
-    link: "https://flowboard-five-tau.vercel.app/",
-    media: { type: "video", src: flowboardVideo, poster: flowboardPoster },
-    githubLink: "https://github.com/Liciacodes/flowboard",
+    link: "https://agent-debugger-rho.vercel.app",
+    media: { type: "image", src: agentDebuggerShot },
+    githubLink: "https://github.com/Liciacodes/agent-debugger",
+    lesson:
+      "An agent in my test run called `write_file`, a tool that doesn't exist. I would never have caught that in the logs. Now the debugger flags it for me.",
   },
   {
     title: "Triage",
@@ -101,40 +108,60 @@ export const projects = [
       "https://liciacodes.hashnode.dev/how-i-built-triage-a-payment-operations-dashboard-for-managing-transaction-exceptions",
   },
   {
+    title: "Touki Grotesk",
+    description:
+      "A type specimen website built for Udi Foundry to showcase and sell the Touki Grotesk typeface. Features font previews, interactive glyph explorer, weight and style tester, and a clean editorial layout that reflects the typeface's post-colonial African identity.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    link: "https://www.udifoundry.com/fonts/touki-grotesk",
+    media: { type: "video", src: toukiVideo, poster: toukiPoster },
+    githubLink: "https://github.com/Liciacodes/Udi-Foundry-V1",
+  },
+  {
+    title: "Flowboard",
+    description:
+      "A visual workflow editor. Build automations on a canvas, validate them, and run them. Every run lights up the path it takes, and each condition explains in plain words why it chose YES or NO.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "React Flow",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+    ],
+    link: "https://flowboard-five-tau.vercel.app/",
+    media: { type: "video", src: flowboardVideo, poster: flowboardPoster },
+    githubLink: "https://github.com/Liciacodes/flowboard",
+  },
+  {
     title: "SquadMap",
     description:
-      "SquadMap is a real-time, event-based friend finder that helps people find each other on the fly. It uses a Socket.io layer for live location updates and presence.",
+      "A live map for finding your friends at an event. Everyone in your squad shares their location, and you see each other move on the map in real time.",
     technologies: ["React", "TypeScript", "Node.js", "Socket.io"],
     link: "https://squad-map-kappa.vercel.app/",
     media: { type: "image", src: squadMapPoster },
     caseStudyUrl:
       "https://liciacodes.hashnode.dev/how-i-built-squadmap-a-real-time-location-sharing-app-for-events",
   },
+];
+
+// A short list under the grid: name, first sentence of the description and
+// links only. These don't count in the Projects heading.
+export const moreProjects = [
+  {
+    title: "Relay",
+    description:
+      "A voice assistant for GitHub. You ask what changed in your repos and hear the answer, with links to the exact commits and pull requests.",
+    link: "https://relay-one-rosy.vercel.app",
+    githubLink: "https://github.com/Liciacodes/relay",
+  },
   {
     title: "IntelliDoc",
     description:
-      "An AI-powered document assistant where users can upload PDFs and DOCX files and interact with the content. Using the Groq AI API, it generates summaries, extracts key points and answers questions from the document.",
-    technologies: [
-      "React",
-      "Node.js",
-      "Express",
-      "Prisma",
-      "Supabase",
-      "Groq AI API",
-      "JWT",
-    ],
+      "An AI-powered document assistant where users can upload PDFs and DOCX files and interact with the content. Using the Groq API, it generates summaries, extracts key points and answers questions from the document.",
     link: "https://intellidocclient.netlify.app/",
-    media: { type: "video", src: intellidocVideo, poster: intellidocPoster },
     githubLink: "https://github.com/Liciacodes/intellidoc-client",
-  },
-  {
-    title: "Touki Grotesk",
-    description:
-      "A type specimen website built for Udi Foundry to showcase and sell the Touki Grotesk typeface. Features font previews, interactive glyph explorer, weight and style tester, and a clean editorial layout that reflects the typeface's post-colonial African identity.",
-    technologies: ["Next.js", "React", "TypeScript", "JavaScript"],
-    link: "https://www.udifoundry.com/fonts/touki-grotesk",
-    media: { type: "video", src: toukiVideo, poster: toukiPoster },
-    githubLink: "https://github.com/Liciacodes/Udi-Foundry-V1",
   },
 ];
 
@@ -197,15 +224,35 @@ export const skillGroups = [
       "Prisma",
       "Supabase",
       "REST APIs",
+      "Zod",
+      "OAuth",
+      "Web Push",
+      "Upstash QStash",
     ],
   },
   {
     title: "Tools & Testing",
-    skills: ["Git", "GitHub", "Vitest", "Supertest", "Postman"],
+    skills: [
+      "Git",
+      "GitHub",
+      "Vitest",
+      "Supertest",
+      "Postman",
+      "Playwright",
+      "GitHub Actions",
+    ],
   },
   {
     title: "AI",
-    skills: ["LLM APIs", "AI agents", "Tool calling", "Streaming"],
+    skills: [
+      "LLM APIs",
+      "AI agents",
+      "Tool calling",
+      "Streaming",
+      "Vercel AI SDK",
+      "Structured outputs",
+      "Evals",
+    ],
   },
 ];
 
